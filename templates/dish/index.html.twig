@@ -1,0 +1,85 @@
+{# templates/dish/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Меню - Ресторан{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>
+        <i class="bi bi-egg"></i> Меню
+    </h1>
+    <a href="{{ path('app_dish_new') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Добавить блюдо
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if dishes|length > 0 %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Цена</th>
+                            <th>Дата добавления</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for dish in dishes %}
+                            <tr>
+                                <td>{{ dish.id }}</td>
+                                <td>
+                                    <strong>{{ dish.name }}</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success fs-6">{{ dish.price }} ₽</span>
+                                </td>
+                                <td>{{ dish.createdAt|date('d.m.Y H:i') }}</td>
+                                <td class="table-actions">
+                                    <a href="{{ path('app_dish_show', {'id': dish.id}) }}" 
+                                       class="btn btn-sm btn-outline-primary" 
+                                       title="Просмотр">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ path('app_dish_edit', {'id': dish.id}) }}" 
+                                       class="btn btn-sm btn-outline-warning" 
+                                       title="Редактировать">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form method="post" 
+                                          action="{{ path('app_dish_delete', {'id': dish.id}) }}" 
+                                          class="d-inline" 
+                                          onsubmit="return confirm('Вы уверены, что хотите удалить это блюдо?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ dish.id) }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Удалить">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-egg display-1 text-muted"></i>
+                <h3 class="text-muted mt-3">Меню пустое</h3>
+                <p class="text-muted">Добавьте первое блюдо чтобы начать работу</p>
+                <a href="{{ path('app_dish_new') }}" class="btn btn-primary mt-3">
+                    <i class="bi bi-plus-circle"></i> Добавить блюдо
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="mt-3">
+    <small class="text-muted">
+        Всего блюд: <strong>{{ dishes|length }}</strong>
+    </small>
+</div>
+{% endblock %}

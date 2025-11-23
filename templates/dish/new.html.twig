@@ -1,0 +1,68 @@
+{# templates/dish/new.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Добавить блюдо - Ресторан{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">
+                    <i class="bi bi-plus-circle"></i> Добавить новое блюдо
+                </h4>
+            </div>
+            <div class="card-body">
+                {{ form_start(form) }}
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                {{ form_label(form.name, 'Название блюда *', {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(form.name, {'attr': {
+                                    'class': 'form-control' ~ (form.name.vars.errors|length ? ' is-invalid' : ''),
+                                    'placeholder': 'Введите название блюда'
+                                }}) }}
+                                {% if form.name.vars.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form_errors(form.name) }}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">Обязательное поле</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                {{ form_label(form.price, 'Цена *', {'label_attr': {'class': 'form-label'}}) }}
+                                <div class="input-group">
+                                    {{ form_widget(form.price, {'attr': {
+                                        'class': 'form-control' ~ (form.price.vars.errors|length ? ' is-invalid' : ''),
+                                        'placeholder': '0.00',
+                                        'step': '0.01',
+                                        'min': '0.01'
+                                    }}) }}
+                                    <span class="input-group-text">₽</span>
+                                </div>
+                                {% if form.price.vars.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form_errors(form.price) }}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">Цена должна быть больше 0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Сохранить блюдо
+                        </button>
+                        <a href="{{ path('app_dish_index') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Назад к меню
+                        </a>
+                    </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
